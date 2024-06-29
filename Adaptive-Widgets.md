@@ -1,6 +1,6 @@
-## Adaptive Widgets
+# Adaptive Widgets
 
-#### AdaptiveAppBar
+## AdaptiveAppBar
 
 The AppBar is the top bar with a title, action buttons. It is mainly used in `AdaptivePage` as its appBar. It has field of type `List<AdaptiveAppBarAction>` for *actions*.
 
