@@ -1,4 +1,4 @@
-### [Adaptive Widgets](AdaptiveWidgets.md)
+### [Adaptive Widgets](Adaptive-Widgets.md)
 
 #### AdaptiveAppBar
 #### AdaptiveApp
