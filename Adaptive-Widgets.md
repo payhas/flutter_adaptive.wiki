@@ -1,6 +1,17 @@
 
+## Adaptive App
 
-## AdaptiveAppBar
+The AdaptiveApp is kind of wrapper class for `MaterialApp`, `CupertinoApp` and other *App* classes for platforms. When used the *AdaptiveApp* must be child of root widget *Adaptive* class.
+
+```dart
+return AdaptiveApp(
+  theme: theme.getTheme(),
+  debugShowCheckedModeBanner: false,
+  home: MainPage(),
+);
+```
+
+## Adaptive App Bar
 
 The AppBar is the top bar with a title, action buttons. It is mainly used in `AdaptivePage` as its appBar. It has field of type `List<AdaptiveAppBarAction>` for *actions*.
 
@@ -18,18 +29,7 @@ return AdaptivePage(
   ),
 );
 ```
-## AdaptiveApp
-
-The AdaptiveApp is kind of wrapper class for `MaterialApp`, `CupertinoApp` and other *App* classes for platforms. When used the *AdaptiveApp* must be child of root widget *Adaptive* class.
-
-```dart
-return AdaptiveApp(
-  theme: theme.getTheme(),
-  debugShowCheckedModeBanner: false,
-  home: MainPage(),
-);
-```
-## AdaptiveCheckbox
+## Adaptive Checkbox
 
 The AdaptiveCheckBox is used for showing checkboxes in platforms. It has boolean *value* field and *onChanged* callback function for checkbox value changes.
 
@@ -43,7 +43,7 @@ return AdaptiveCheckbox(
   },
 );
 ```
-## AdaptiveCircularProgressIndicator
+## Adaptive Circular Progress Indicator
 
 The AdaptiveCircularProgressIndicator is used for showing circular progress indicator, which spins to indicate that the application is busy. To create a determinate progress indicator, use a non-null value between 0 and 100. To create an indeterminate progress indicator, use a null value.
 
@@ -52,7 +52,7 @@ return AdaptiveCircularProgressIndicator(
   value: null,
 );
 ```
-## AdaptiveContextMenuItem
+## Adaptive Context Menu Item
 
 The AdaptiveContextMenuItem is used for actions field in *AdaptiveContextMenu* widget. It has *text* for showing in menu and *onPressed* callback function for calling when menu item is pressed.
 
@@ -62,7 +62,7 @@ AdaptiveContextMenuItem(
   onPressed: () => displayDialog(context, "Create"),
 );
 ```
-## AdaptiveContextMenu
+## Adaptive Context Menu
 
 The AdaptiveContextMenu is used fow showing context menu when child widget is long pressed on mobile and mouse right-button clicked on desktop platforms. It has *actions* for list of actions in this menu and *child* for which context menu is showed.
 
@@ -86,7 +86,7 @@ return AdaptiveContextMenu(
   ),
 );
 ```
-## AdaptiveDatePicker
+## Adaptive Date Picker
 
 Them AdaptiveDatePicker shows a dialog containing a date picker. It has *minDate* and *maxDate* for minimum and maximum dates for date picker. *onDateTimeChanged* is called when date changes. When the date picker is first displayed, it will show the month of initialDate, with initialDate selected.
 
@@ -101,7 +101,7 @@ return AdaptiveDatePicker(
    });
 });
 ```
-## AdaptiveElevatedButton
+## Adaptive Elevated Button
 
 The AdaptiveElevatedButton is used for showing elevated buttons. Elevated buttons are used to add dimension to otherwise mostly flat layouts. The AdaptiveElevatedButton has *child* for showing as label and *onPressed* callback for action.
 
@@ -123,7 +123,7 @@ return AdaptiveElevatedButton(
   child: const Text("Simple Dialog"),
 );
 ```
-## AdaptiveIconButton
+## Adaptive Icon Button
 
 The AdaptiveIconButton is used for showing icon button or button with icon as a label. Icon buttons are commonly used in the appBar or toolbar actions field, but they can be used in many other places as well. The AdaptiveIconButton has *icon* field for showing icon and *onPressed* field for action.
 
@@ -142,7 +142,7 @@ return AdaptiveLinearProgressIndicator(
   value: 56,
 );
 ```
-## AdaptiveListTile
+## Adaptive List Tile
 
 The AdaptiveListTile shows list tiles, for ex. Material's `ListTile` ot Cupertino's `CupertinoListTile`. It is single fixed-height row that typically contains some text as well as a leading or trailing icon. The AdaptiveListTile *leading*, *title*, *subtitle*, *trailing* fields for content and *onTap* callback for action.
 
@@ -154,7 +154,7 @@ return AdaptiveListTile(
   },
 );
 ```
-## AdaptiveModalBottomSheet
+## Adaptive Modal Bottom Sheet
 
 The `showAdaptiveModalBottomSheet` function uses AdaptiveModalBottomSheet for showing modal bottom sheets. A modal bottom sheet is an alternative to a menu or a dialog and prevents the user from interacting with the rest of the app. The AdaptiveModalBottomSheet has *title* for showing title, list of `AdaptiveBottomSheetAction`s for *actions*.
 
@@ -183,7 +183,7 @@ showAdaptiveModalBottomSheet<String>(
   ),
 );
 ```
-## AdaptiveModalDialog
+## Adaptive Modal Dialog
 
 The `showAdaptiveModalDialog` function uses AdaptiveModalDialog for showing dialogs above the current contents of the app. The AdaptiveModalDialog has *title* field for title, *content* field for dialog's content, *primaryButton* and *secondaryButton* fields of type `AdaptiveModalDialogAction` for primary and secondary actions.
 
@@ -200,7 +200,7 @@ showAdaptiveModalDialog<String>(
       child: const Text('Cancel')),
 );
 ```
-## AdaptiveSlider
+## Adaptive Slider
 
 The AdaptiveSlider is used for showing a slider widget. Used to select from a range of values. It has *value* field for current value and *onChanged* callback for value changes.
 
@@ -213,7 +213,7 @@ return AdaptiveSlider(
     });
 });
 ```
-## AdaptiveSwitch
+## Adaptive Switch
 
 The AdaptiveSwitch is used for showing switch wigdet. Switch widget is used to toggle the on/off state of a single setting. The AdaptiveSwitch has boolean *value* field for value, *onChanged* callback for value changes.
 
@@ -227,7 +227,7 @@ return AdaptiveSwitch(
   },
 );
 ```
-## AdaptiveTextButton
+## Adaptive Text Button
 
 The AdaptiveTextButton is used for showing text buttons. Text buttons do not have visible borders and must therefore rely on their position relative to other content for context. The AdaptiveTextButton has *child* widget and *onPressed* callback for button click or press action.
 
@@ -237,7 +237,7 @@ return AdaptiveTextButton(
   child: const Text("Adaptive Text Button"),
 );
 ```
-## AdaptiveTextInput
+## Adaptive Text Input
 
 The AdaptiveTextInput is used for showing text input widget, for ex. `TextField` widget in Material. It lets the user enter text, either with hardware keyboard or with an onscreen keyboard. It has *placeholder* field that describes the input field.
 
@@ -245,7 +245,7 @@ The AdaptiveTextInput is used for showing text input widget, for ex. `TextField`
 return AdaptiveTextInput(
   placeholder: "Message");
 ```
-## AdaptiveText
+## Adaptive Text
 
 The AdaptiveText is used for showing simple texts or labels. The AdaptiveText widget displays a string of text with single style. It has *data* field which is string that showed.
 
