@@ -133,7 +133,7 @@ return AdaptiveIconButton(
   icon: AdaptiveIcon(AdaptiveIcons.send),
 );
 ```
-## AdaptiveLinearProgressIndicator
+## Adaptive Linear Progress Indicator
 
 The AdaptiveLinearProgressIndicator is a widget that shows progress along a line. If *value* field is null it shows an indeterminate progress indicator, if *value* is between 0 an 100 it shows a determinate progress indicator.
 
