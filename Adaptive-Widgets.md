@@ -4,8 +4,11 @@
 The AdaptiveApp is kind of wrapper class for `MaterialApp`, `CupertinoApp` and other *App* classes for platforms. When used the *AdaptiveApp* must be child of root widget *Adaptive* class.
 
 ```dart
+final lightTheme = const AdaptiveThemeData(
+  brightness: Brightness.light,
+);
 return AdaptiveApp(
-  theme: theme.getTheme(),
+  theme: lightTheme,
   debugShowCheckedModeBanner: false,
   home: MainPage(),
 );
