@@ -24,7 +24,7 @@ return Adaptive(
   },
 );
 ```
-The AdaptiveMasterDetail has two builders for master pages: *tileBuilder* and *masterBuilder*. *tileBuilder* is used mainly with `AdaptiveMasterTile` widgets for building list of tiles layout for master page. *masterBuilder* is used for building custom layouts for master page. 
+The AdaptiveMasterDetail has two builders for master layouts: *tileBuilder* and *masterBuilder*. *tileBuilder* is used mainly with `AdaptiveMasterTile` widgets for building list of tiles layout for master page. *masterBuilder* is used for building custom layouts for master page. 
 
 ```dart
 final controller = AdaptiveMasterDetailPageController(length: 8);
