@@ -20,9 +20,9 @@ The AppBar is the top bar with a title, action buttons. It is mainly used in `Ad
 
 ```dart
 return AdaptivePage(
-  body: Center(child: Text("Detail $index")),
+  body: Center(child: Text("Adaptive Page")),
   appBar: AdaptiveAppBar(
-    title: Text("Detail $index"),
+    title: Text("Main Page"),
     actions: [
       AdaptiveAppBarAction(
         onPressed: () {},
@@ -151,10 +151,8 @@ The AdaptiveListTile shows list tiles, for ex. Material's `ListTile` ot Cupertin
 
 ```dart
 return AdaptiveListTile(
-  title: Text("Master $index"),
-  onTap: () {
-    controller.index = index;
-  },
+  title: Text("Adaptive List Tile"),
+  onTap: () {},
 );
 ```
 ## Adaptive Modal Bottom Sheet
