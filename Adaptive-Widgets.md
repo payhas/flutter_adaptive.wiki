@@ -7,10 +7,17 @@ The AdaptiveApp is kind of wrapper class for `MaterialApp`, `CupertinoApp` and o
 final lightTheme = const AdaptiveThemeData(
   brightness: Brightness.light,
 );
-return AdaptiveApp(
-  theme: lightTheme,
-  debugShowCheckedModeBanner: false,
-  home: MainPage(),
+return Adaptive(
+  bundles: {
+    AdaptiveTheme(),
+  },
+  builder: (context) {
+    return AdaptiveApp(
+      theme: lightTheme,
+      debugShowCheckedModeBanner: false,
+      home: MainPage(),
+    );
+  },
 );
 ```
 
