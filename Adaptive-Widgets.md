@@ -15,7 +15,11 @@ return Adaptive(
     return AdaptiveApp(
       theme: lightTheme,
       debugShowCheckedModeBanner: false,
-      home: MainPage(),
+      home: AdaptivePage(
+        body: Center(
+          child: AdaptiveText("Adaptive App"),
+        ),
+      ),
     );
   },
 );
