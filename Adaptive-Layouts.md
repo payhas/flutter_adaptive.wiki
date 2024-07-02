@@ -1,4 +1,3 @@
-# Adaptive Layouts
 
 ## Adaptive Master-Detail
 
