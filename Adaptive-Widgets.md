@@ -25,6 +25,27 @@ return Adaptive(
 );
 ```
 
+## Adaptive Page
+The AdaptivePage widget acts as adaptive scaffold widget. It has *appBar* field of type `AdaptiveAppBar`, *child* field for content and *bottomBar* field if you need content at bottom side. 
+
+```dart
+return const AdaptivePage(
+  appBar: AdaptiveAppBar(
+    title: const AdaptiveText("Adaptive Page"),
+    actions: [
+      AdaptiveAppBarAction(
+        onPressed: () {},
+        label: const Text('Settings'),
+        icon: const AdaptiveIcon(AdaptiveIcons.settings),
+      ),
+    ],
+  ),
+  child: const Center(
+    child: AdaptiveText("Adaptive Page"),
+  ),
+);
+```
+
 ## Adaptive App Bar
 
 The AppBar is the top bar with a title, action buttons. It is mainly used in `AdaptivePage` as its appBar. It has field of type `List<AdaptiveAppBarAction>` for *actions*.
