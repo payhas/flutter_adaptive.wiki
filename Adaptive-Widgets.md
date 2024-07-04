@@ -29,7 +29,7 @@ return Adaptive(
 The AdaptivePage widget acts as adaptive scaffold widget. It has *appBar* field of type `AdaptiveAppBar`, *child* field for content and *bottomBar* field if you need content at bottom side. 
 
 ```dart
-return const AdaptivePage(
+return AdaptivePage(
   appBar: AdaptiveAppBar(
     title: const AdaptiveText("Adaptive Page"),
     actions: [
