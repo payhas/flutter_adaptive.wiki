@@ -5,7 +5,7 @@ To install this library you can use this command:
 ```
 $ flutter pub add flutter_adaptive
 ```
-Alternatively, you can add a line like this to your package's pubspec.yaml (and run command *flutter pub get*):
+Alternatively, you can add a line like this to your project's pubspec.yaml (and run command *flutter pub get*):
 
 ```dart
 dependencies:
