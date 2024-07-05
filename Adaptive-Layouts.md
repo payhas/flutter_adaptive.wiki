@@ -146,3 +146,69 @@ tileBuilder: (context, index, selected, availableWidth) =>
   onTap: () {},
 ),
 ```
+
+## Adaptive Navigation
+The `AdaptiveNavigation` widget is a navigation widget that uses navigation drawers, navigation rails, bottom navigation bars according to size of application window or screen. On small size it shows bottom navigation bar and/or navigation drawer. On large size it shows sidebar for application menu. You can configure the default behaviour using *showNavigationDrawerOnMobile*(default = *false*), *showBottomNavigationBarOnMobile*(default = *true*), *showOnlyModalNavigationDrawerOnDesktop*(default = *false*), *showOnlyNavigationRailOnDesktop*(default = *false*), *showOnlyModalNavigationDrawerOnTablet*(default = *false*) fields. *groupDestinations* field of type `AdaptiveGroupDestination` is used for application menu destinations. 
+
+```dart
+return const AdaptiveApp(
+  home: AdaptiveNavigation(
+    groupDestinations: [
+      AdaptiveGroupDestination(destinations: [
+        AdaptiveDestination(
+          showOnDrawerSidebar: true,
+          showOnNavigationRail: true,
+          showOnBottomAppBar: true,
+          icon: AdaptiveIcon(AdaptiveIcons.home),
+          label: "Home",
+          page: AdaptivePage(
+            child: Center(
+              child: AdaptiveText("Home Page"),
+            ),
+          ),
+        ),
+        AdaptiveDestination(
+          showOnDrawerSidebar: true,
+          showOnNavigationRail: true,
+          showOnBottomAppBar: true,
+          icon: AdaptiveIcon(AdaptiveIcons.settings),
+          label: "Settings",
+          page: AdaptivePage(
+            child: Center(
+              child: AdaptiveText("Settings Page"),
+            ),
+          ),
+        ),
+      ], name: "Home")
+    ],
+  ),
+);
+```
+> In `AdaptiveNavigation` the first default displayed content is the content of first destination.
+
+When *showNavigationDrawerOnMobile* is true then drawer is shown even if bottom navbar is shown for the app. If you don't want to show bottom navbar on mobile you can set *showBottomNavigationBarOnMobile* to false. If *showOnlyModalNavigationDrawerOnDesktop* is set to *true* then modal drawer is used even if window/screen size is large. If *showOnlyNavigationRailOnDesktop* is set to *true* then navigation rail is used even if window/screen size is large. If *showOnlyModalNavigationDrawerOnTablet* is set to *true* then modal drawer is used instead of navigation rail when window/screen size is tablet size.
+
+> If there is not implementation for some navigation widgets on platforms then that widget might not be displayed for adaptive navigation.
+
+## Adaptive Group Destination
+The `AdaptiveGroupDestination` groups the application menu destinations for the `AdaptiveNavigation`. It has *name* field for group name, and list of destinations of type `AdaptiveDestination`.
+
+## Adaptive Destination
+The `AdaptiveDestination` works as application destinations for the application menu selections. It has requires fields, *icon* field for destination's icon, *label* field for destinations name or label, *page* field of type `AdaptivePage` for destination content. You can configure the behaviour of destination by using *showOnNavigationRail*, *showOnBottomAppBar*, *showOnDrawerSidebar* (default = *true*), *showOnDrawerWhenBottomWithDrawer* (default = *true*) fields.
+
+```dart
+AdaptiveDestination(
+  showOnDrawerSidebar: true,
+  showOnNavigationRail: true,
+  showOnBottomAppBar: true,
+  icon: AdaptiveIcon(AdaptiveIcons.settings),
+  label: "Settings",
+  page: AdaptivePage(
+    child: Center(
+      child: AdaptiveText("Settings Page"),
+    ),
+  ),
+),
+```
+
+*showOnNavigationRail* shows destination when navigation rail is used for navigation(when window/screen is tablet size). *showOnBottomAppBar* shows destination when bottom app bar is used for navigation(on mobile mode). *showOnDrawerSidebar* shows destination on drawer sidebar on desktop mode(large size). *showOnDrawerWhenBottomWithDrawer* shows destination on drawer when bottom navigation bar is also used(when both drawer and bottom navbar is used).
