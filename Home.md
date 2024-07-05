@@ -39,6 +39,26 @@ void main(List<String> args) {
   ));
 }
 
+String detectPlatform() {
+  if (Platform.isIOS) {
+    return 'Cupertino';
+  }
+
+  if (Platform.isMacOS) {
+    return 'MacosUI';
+  }
+
+  if (Platform.isWindows) {
+    return 'FluentUI';
+  }
+
+  if (Platform.isLinux) {
+    return 'Yaru';
+  }
+
+  return 'Material';
+}
+
 class MainPage extends StatelessWidget {
   const MainPage({super.key});
 
