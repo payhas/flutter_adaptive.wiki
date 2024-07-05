@@ -191,7 +191,7 @@ When *showNavigationDrawerOnMobile* is true then drawer is shown even if bottom 
 > If there is not implementation for some navigation widgets on platforms then that widget might not be displayed for adaptive navigation.
 
 ## Adaptive Group Destination
-The `AdaptiveGroupDestination` groups the application menu destinations for the `AdaptiveNavigation`. It has *name* field for group name, and list of destinations of type `AdaptiveDestination`.
+The `AdaptiveGroupDestination` groups the application menu destinations for the `AdaptiveNavigation`. It has *name* field for group name, and list of *destinations* of type `AdaptiveDestination`.
 
 ## Adaptive Destination
 The `AdaptiveDestination` works as application destinations for the application menu selections. It has requires fields, *icon* field for destination's icon, *label* field for destinations name or label, *page* field of type `AdaptivePage` for destination content. You can configure the behaviour of destination by using *showOnNavigationRail*, *showOnBottomAppBar*, *showOnDrawerSidebar* (default = *true*), *showOnDrawerWhenBottomWithDrawer* (default = *true*) fields.
