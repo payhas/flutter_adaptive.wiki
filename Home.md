@@ -29,7 +29,7 @@ import 'package:flutter_adaptive/flutter_adaptive.dart';
 void main(List<String> args) {
   runApp(Adaptive(
     bundles: {
-      AdaptiveTheme(),
+      AdaptiveTheme(defaultTheme: detectPlatform()),
     },
     builder: (context) {
       return const AdaptiveApp(
