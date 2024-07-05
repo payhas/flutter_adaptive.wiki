@@ -20,7 +20,7 @@ import 'package:flutter_adaptive/flutter_adaptive.dart';
 
 ## Getting started
 
-The Flutter_Adaptive package has adaptive widgets that have native look in respective platforms. When an application starts flutter_adaptive package detects current platform and starts to use respective widgets for that platform. But if you want you can change runtime UI to other plarforms. Below is an example code for simple app:
+The Flutter_Adaptive package has adaptive widgets that have native look in respective platforms. You can specify which theme to use as the default, or use a function like detectPlatform() from the example to detect the platform and use the appropriate theme. But if you want you can change runtime UI to other plarforms. Below is an example code for simple app:
 
 ```dart
 import 'package:flutter/material.dart';
