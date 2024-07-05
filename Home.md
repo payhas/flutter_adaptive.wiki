@@ -85,6 +85,6 @@ class MainPage extends StatelessWidget {
 }
 ```
 
-In flutter_adaptive the root widget is the `Adaptive` widget. All other flutter-adaptive widgets must be child of `Adaptive` widget. It detects the current platform, performs ui platform changes, select correct builders for adaptive components or widgets. 
+In flutter_adaptive the root widget is the `Adaptive` widget. All other flutter-adaptive widgets must be child of `Adaptive` widget. It select correct builders for adaptive components or widgets. 
 In flutter_adaptive `AdaptiveApp` widget is used instead of *MaterialApp*, *CupertinoApp*... app widgets. The `AdaptivePage` widget works like adaptive scaffold widget for platforms. 
 > The *Material* ui design is default ui for flutter_adaptive. So if there is no platform implementation for some widget, then Material widget will be used.
