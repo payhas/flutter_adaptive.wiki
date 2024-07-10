@@ -16,7 +16,7 @@ class AdaptiveTextButton extends AdaptiveWidget {
   final VoidCallback onPressed;
 }
 ```
-Then you create builder class that extends `AdaptiveWidgetBuilder`. Your class name must begin with platform ui name thats flutter_adaptive uses. For example for *Windows* platform package uses text 'FluentUI'. Below is sample code for *Windows* implementation for `AdaptiveTextButton`.
+Then you create builder class that extends `AdaptiveWidgetBuilder`. Your class name must begin with platform ui name that flutter_adaptive uses. For example for *Windows* platform package uses text 'FluentUI'. Below is sample code for *Windows* implementation for `AdaptiveTextButton`.
 
 ```dart
 import 'package:fluent_ui/fluent_ui.dart';
