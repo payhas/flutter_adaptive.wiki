@@ -1,4 +1,44 @@
 
+## Adaptive Page
+The AdaptivePage widget acts as adaptive scaffold widget. It has *appBar* field of type `AdaptiveAppBar`, *child* field for content and *bottomBar* field if you need content at bottom side. 
+
+```dart
+return AdaptivePage(
+  appBar: AdaptiveAppBar(
+    title: const AdaptiveText("Adaptive Page"),
+    actions: [
+      AdaptiveAppBarAction(
+        onPressed: () {},
+        label: const Text('Settings'),
+        icon: const AdaptiveIcon(AdaptiveIcons.settings),
+      ),
+    ],
+  ),
+  child: const Center(
+    child: AdaptiveText("Adaptive Page"),
+  ),
+);
+```
+
+### Adaptive App Bar
+
+The AppBar is the top bar with a title, action buttons. It is mainly used in `AdaptivePage` as its appBar. It has field of type `List<AdaptiveAppBarAction>` for *actions*.
+
+```dart
+return AdaptivePage(
+  body: Center(child: Text("Adaptive Page")),
+  appBar: AdaptiveAppBar(
+    title: Text("Main Page"),
+    actions: [
+      AdaptiveAppBarAction(
+        onPressed: () {},
+        icon: const AdaptiveIcon(AdaptiveIcons.phone),
+      ),
+    ],
+  ),
+);
+```
+
 ## Adaptive Master-Detail
 
 A responsive master-detail page. Adaprive Master-Detail automatically switches between portrait and landscape mode. The `AdaptiveMasterDetail` class is the main class for Master-Detail layout. 
