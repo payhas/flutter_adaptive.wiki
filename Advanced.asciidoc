@@ -271,7 +271,7 @@ class FluentUITheme extends AdaptiveBundle {
         });
 }
 ```
-Then you can show your bundle in *bundles* field od `Adaptive` root widget. 
+Then you can show your bundle in *bundles* field of `Adaptive` root widget. 
 
 ```dart
 void main(List<String> args) {
