@@ -34,6 +34,8 @@ class FluentUITextButtonBuilder
 }
 ```
 *FluentUITextButtonBuilder* is already added to package in bundle *FluentUITheme*. So when you use `AdaptiveTextButton` in your code in *Windows* you will see `AdaptiveTextButton` as a `HyperlinkButton`.
+
+### Overriding builder
 If you want to change implementation of `AdaptiveTextButton` to your custom builder you can do it. You create custom builder for `AdaptiveTextButton`.
 
 ```dart
