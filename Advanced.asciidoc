@@ -1,0 +1,288 @@
+## Adaptive Widget and Builder
+In the flutter_adaptive package if you want to add new adaptive widget you create widget that extends `AdaptiveWidget` widget. Below is sample code that extends `AdaptiveWidget`.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+
+class AdaptiveTextButton extends AdaptiveWidget {
+  const AdaptiveTextButton({
+    super.key,
+    required this.onPressed,
+    required this.child,
+  });
+
+  final Widget child;
+  final VoidCallback onPressed;
+}
+```
+Then you create builder class that extends `AdaptiveWidgetBuilder`. Your class name must begin with platform ui name thats flutter_adaptive uses. For example for *Windows* platform package uses text 'FluentUI'. Below is sample code for *Windows* implementation for `AdaptiveTextButton`.
+
+```dart
+import 'package:fluent_ui/fluent_ui.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+
+class FluentUITextButtonBuilder
+    extends AdaptiveWidgetBuilder<AdaptiveTextButton> {
+  @override
+  Widget build(BuildContext context, widget) {
+    return HyperlinkButton(
+      onPressed: widget.onPressed,
+      child: widget.child,
+    );
+  }
+}
+```
+*FluentUITextButtonBuilder* is already added to package in bundle *FluentUITheme*. So when you use `AdaptiveTextButton` in your code in *Windows* you will see `AdaptiveTextButton` as a `HyperlinkButton`.
+If you want to change implementation of `AdaptiveTextButton` to your custom builder you can do it. You create custom builder for `AdaptiveTextButton`.
+
+```dart
+import 'package:fluent_ui/fluent_ui.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+
+class FluentUICustomButtonBuilder
+    extends AdaptiveWidgetBuilder<AdaptiveTextButton> {
+  @override
+  Widget build(BuildContext context, component) {
+    return HyperlinkButton(
+      onPressed: component.onPressed,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          component.child,
+          const AdaptiveText(" + New"),
+        ],
+      ),
+    );
+  }
+
+  @override
+  String get name => "FluentUITextButtonBuilder";
+}
+```
+In this code you override *name* property to return the name of original builder. By doing this you change *Windows* implementation of `AdaptiveTextButton` to this *FluentUICustomButtonBuilder* builder.
+To use your custom widget in code you add your custom builder class constructor to the builders field of `Adaptive` root widget. Then package will use your adaptive widget implementation for that platform.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+import 'package:flutter_adaptive_fluent_ui/flutter_adaptive_fluent_ui.dart';
+
+import 'adaptive_theme.dart';
+
+void main(List<String> args) {
+  runApp(Adaptive(
+    bundles: {
+      AdaptiveTheme(),
+    },
+    builders: {
+      FluentUICustomButtonBuilder(),
+    },
+    builder: (context) {
+      return const MainPage();
+    },
+  ));
+}
+
+class MainPage extends StatelessWidget {
+  const MainPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AdaptiveApp(
+      home: AdaptivePage(
+        child: Center(
+          child: AdaptiveTextButton(
+            child: const AdaptiveText("Adaptive Widget"),
+            onPressed: () {},
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+## Adaptive Function and Builder
+If you want to use function that has same behaviour but is different for each platform you can create `AdaptiveFunction`. It will call different functions for each platform respectively. For example *Material* has `showDialog` funtion and *Cupertino* has `showCupertinoDialog` function for displaying dialogs. Below is the code for `AdaptiveModalDialog`.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+
+Future<T?> showAdaptiveModalDialog<T>({
+  required BuildContext context,
+  required Widget title,
+  required Widget content,
+  required AdaptiveModalDialogAction primaryButton,
+  AdaptiveModalDialogAction? secondaryButton,
+  bool barrierDismissible = false,
+  bool useRootNavigator = true,
+  RouteSettings? routeSettings,
+  String? barrierLabel,
+}) {
+  return AdaptiveModalDialog<T>(
+    title: title,
+    content: content,
+    primaryButton: primaryButton,
+    secondaryButton: secondaryButton,
+    barrierDismissible: barrierDismissible,
+    useRootNavigator: useRootNavigator,
+    routeSettings: routeSettings,
+    barrierLabel: barrierLabel,
+  ).build(context);
+}
+
+class AdaptiveModalDialog<T> extends AdaptiveFunction<T> {
+  const AdaptiveModalDialog({
+    required this.title,
+    required this.content,
+    required this.primaryButton,
+    this.secondaryButton,
+    this.barrierDismissible = false,
+    this.useRootNavigator = true,
+    this.routeSettings,
+    this.barrierLabel,
+  });
+
+  final Widget title;
+  final Widget content;
+  final AdaptiveModalDialogAction primaryButton;
+  final AdaptiveModalDialogAction? secondaryButton;
+  final bool barrierDismissible;
+  final bool useRootNavigator;
+  final RouteSettings? routeSettings;
+  final String? barrierLabel;
+}
+
+class AdaptiveModalDialogAction extends AdaptiveWidget {
+  const AdaptiveModalDialogAction({
+    super.key,
+    required this.onPressed,
+    required this.child,
+  });
+
+  final Widget child;
+  final VoidCallback onPressed;
+}
+```
+Then you add `AdaptiveFunctionBuilder` implementation for each platform you want. Class name must begin with platform ui name that flutter_adaptive uses. Here is *Cupertino* implementation code.
+```dart
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+
+class CupertinoModalDialogBuilder<T>
+    extends AdaptiveFunctionBuilder<AdaptiveModalDialog<T>, T> {
+  @override
+  Future<T?> build(BuildContext context, AdaptiveModalDialog<T> component) {
+    return showCupertinoDialog<T>(
+      context: context,
+      builder: (context) {
+        return cupertinoDialog(
+          context,
+          component.title,
+          component.content,
+          component.primaryButton,
+          component.secondaryButton,
+        );
+      },
+      barrierDismissible: component.barrierDismissible,
+      useRootNavigator: component.useRootNavigator,
+      routeSettings: component.routeSettings,
+      barrierLabel: component.barrierLabel,
+    );
+  }
+}
+
+Widget cupertinoDialog(
+  BuildContext context,
+  Widget title,
+  Widget content,
+  AdaptiveModalDialogAction primaryButton,
+  AdaptiveModalDialogAction? secondaryButton,
+) {
+  return CupertinoAlertDialog(
+    title: title,
+    content: content,
+    actions: <CupertinoDialogAction>[
+      if (secondaryButton != null)
+        CupertinoDialogAction(
+          onPressed: secondaryButton.onPressed,
+          child: secondaryButton.child,
+        ),
+      CupertinoDialogAction(
+        isDefaultAction: true,
+        onPressed: primaryButton.onPressed,
+        child: primaryButton.child,
+      ),
+    ],
+  );
+}
+```
+Then you can use adaptive function in your code.
+```dart
+void displayDialog(BuildContext context, String message) {
+  showAdaptiveModalDialog<String>(
+    context: context,
+    title: const Text("Dialog"),
+    content: Text(message),
+    primaryButton: AdaptiveModalDialogAction(
+        onPressed: Navigator.of(context).pop, child: const AdaptiveText("OK")),
+  );
+}
+```
+It will call respective functions for each platform.
+
+## Adaptive Bundle
+
+If you developed some adaptive widgets or components you can group them by extending `AdaptiveBundle` class. As a sample look at this code:
+```dart
+import 'package:flutter_adaptive/flutter_adaptive.dart';
+import 'package:flutter_adaptive_fluent_ui/flutter_adaptive_fluent_ui.dart';
+
+class FluentUITheme extends AdaptiveBundle {
+  FluentUITheme()
+      : super(builders: {
+          FluentUIAppBuilder(),
+          FluentUITextBuilder(),
+          FluentUITextInputBuilder(),
+          FluentUITextButtonBuilder(),
+          FluentUIElevatedButtonBuilder(),
+          FluentUIIconButtonBuilder(),
+          FluentUISliderBuilder(),
+          FluentUICheckboxBuilder(),
+          FluentUISwitchBuilder(),
+          FluentUICircularProgressIndicatorBuilder(),
+          FluentUILinearProgressIndicatorBuilder(),
+          FluentUIDatePickerBuilder(),
+          FluentUIModalDialogBuilder(),
+          FluentUIContextMenuBuilder(),
+          FluentUIPageBuilder(),
+          FluentUIThemeDataBuilder(),
+          FluentUIAppBarBuilder(),
+          FluentUINavigationBuilder(),
+          FluentUIMasterDetailBuilder(),
+          FluentUIDetailPageBuilder(),
+          FluentUIMasterTileBuilder(),
+          FluentUIListTileBuilder(),
+        }, bundles: {
+          FluentUIIcons(),
+        });
+}
+```
+Then you can show your bundle in *bundles* field od `Adaptive` root widget. 
+
+```dart
+void main(List<String> args) {
+  runApp(Adaptive(
+    bundles: {
+      FluentUITheme(),
+    },
+    builder: (context) {
+      return const MainPage();
+    },
+  ));
+}
+```
+Now you can use your adaptive widgets in *FluentUITheme* in your code.
