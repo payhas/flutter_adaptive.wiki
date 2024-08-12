@@ -180,7 +180,10 @@ showAdaptiveModalBottomSheet<String>(
 ## Adaptive Modal Dialog
 
 The `showAdaptiveModalDialog` function uses AdaptiveModalDialog for showing dialogs above the current contents of the app. The AdaptiveModalDialog has *title* field for title, *content* field for dialog's content, *primaryButton* and *secondaryButton* fields of type `AdaptiveModalDialogAction` for primary and secondary actions. This function pushes dialog to root navigator by default. If you want to change that you can give *false* value to *useRootNavigator* parameter of function.
-> When you popping dialog you can 
+> When you popping dialog you can pop using root navigator or not by using code:
+> ```dart
+> Navigator.of(context, rootNavigator: true).pop();
+> ````
 
 ```dart
 showAdaptiveModalDialog<String>(
