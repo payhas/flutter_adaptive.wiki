@@ -9,7 +9,7 @@ Alternatively, you can add a line like this to your project's pubspec.yaml (and 
 
 ```dart
 dependencies:
-  flutter_adaptive: ^0.0.1
+  flutter_adaptive: ^1.0.0-preview006
 ```
 
 To import library you can write:
